@@ -7337,14 +7337,14 @@
   }
   window.addEventListener('hashchange', openFromHash);
 
+  // 给自动测试用：跟后台 engine.py 逐根K线对齐 (网页本身不用)。先挂上，页面初始化失败时测试仍能取到引擎。
+  window.BursaBotEngine = { evalFormula: evalFormula, makeCtx: makeCtx, ruleFormula: ruleFormula, ruleLabel: ruleLabel, validRule: validRule,
+    compileRules: compileRules, runBacktest: runBacktest, cleanExit: cleanExit, backtestStock: backtestStock, loadUniverse: loadUniverse,
+    matchSpec: matchSpec };
+
   // 页面一打开: 按当前模板的条件算一次 (没有条件就只显示"添加条件")，☰ 导航里的模板列表也先准备好
   refreshStrategy();
   renderDashScreeners();
   renderFocus();
   openFromHash();
-
-  // 给自动测试用：跟后台 engine.py 逐根K线对齐 (网页本身不用)
-  window.BursaBotEngine = { evalFormula: evalFormula, makeCtx: makeCtx, ruleFormula: ruleFormula, ruleLabel: ruleLabel, validRule: validRule,
-    compileRules: compileRules, runBacktest: runBacktest, cleanExit: cleanExit, backtestStock: backtestStock, loadUniverse: loadUniverse,
-    matchSpec: matchSpec };
 })();

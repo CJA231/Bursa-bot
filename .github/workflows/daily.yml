@@ -117,3 +117,46 @@ jobs:
           git add -A
           git diff --staged --quiet || git commit -m "Update public showcase"
           git push
+
+      # 前面任何一步失败都推到手机 (没设 NTFY_TOPIC 就跳过)。通知本身失败不掩盖原来的失败。
+      - name: Notify on failure
+        if: failure()
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          MARKET: ${{ github.event.inputs.market || 'MY' }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then
+            echo "未设置 NTFY_TOPIC，跳过失败通知。"
+            exit 0
+          fi
+          python3 - <<'PY'
+          import json, os, urllib.request
+          topic = os.environ["NTFY_TOPIC"]
+          market = os.environ.get("MARKET") or "MY"
+          run_url = (
+              os.environ.get("GITHUB_SERVER_URL", "https://github.com")
+              + "/" + os.environ.get("GITHUB_REPOSITORY", "")
+              + "/actions/runs/" + os.environ.get("GITHUB_RUN_ID", "")
+          )
+          payload = {
+              "topic": topic,
+              "title": f"⚠️ {market} 每日报告失败",
+              "message": "GitHub Actions 运行失败，请打开日志查看原因。\n" + run_url,
+              "click": run_url,
+              "tags": ["warning"],
+              "priority": 4,
+          }
+          req = urllib.request.Request(
+              "https://ntfy.sh/",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=10) as resp:
+                  print("ntfy HTTP", resp.status)
+                  if resp.status >= 400:
+                      print("失败通知被拒绝")
+          except Exception as e:
+              print("失败通知发送失败:", e)
+          PY
