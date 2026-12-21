@@ -55,6 +55,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Analyse companies
+        id: intel
         env:
           DEEPSEEK_KEY: ${{ secrets.DEEPSEEK_KEY }}
           PYTHONUNBUFFERED: '1'
@@ -68,6 +69,7 @@ jobs:
       # 主要股东持股 (程序读公告，不用 AI)、原始财报文件索引 (只存 Bursa 原文网址)、业务板块动态 (DeepSeek)；任何一个失败都不影响发布。
       # 每次最多 80 / 80 / 40 家，各有时间上限 (8 / 8 / 12 分钟)，做不完的下次接着做
       - name: Shareholders, filings, segments
+        id: extra
         continue-on-error: true
         env:
           DEEPSEEK_KEY: ${{ secrets.DEEPSEEK_KEY }}
@@ -76,13 +78,86 @@ jobs:
         # pipefail：脚本出错时这一步标成失败 (continue-on-error 照样发布)，在 Actions 上看得到，不会被 tee 吞掉
         run: |
           set -o pipefail
-          rc=0; : > extra_log.txt
+          rc=0; : > extra_log.txt; : > extra_status.txt
           # 三个脚本各自独立：一个出错不影响另外两个，最后再把这一步标成失败
-          python scripts/holders.py --codes "$CODES" --limit 80 --minutes 8 2>&1 | tee -a extra_log.txt || { rc=1; echo "::warning::holders.py failed"; }
-          python scripts/filings.py --codes "$CODES" --limit 80 --minutes 8 2>&1 | tee -a extra_log.txt || { rc=1; echo "::warning::filings.py failed"; }
-          python scripts/segments.py --codes "$CODES" --limit 40 --minutes 12 2>&1 | tee -a extra_log.txt || { rc=1; echo "::warning::segments.py failed"; }
+          run_extra() {
+            local name="$1"; shift
+            if python "$@" 2>&1 | tee -a extra_log.txt; then
+              echo "$name ok" >> extra_status.txt
+            else
+              rc=1
+              echo "$name failed" >> extra_status.txt
+              echo "::warning::${name} failed"
+            fi
+          }
+          run_extra holders.py scripts/holders.py --codes "$CODES" --limit 80 --minutes 8
+          run_extra filings.py scripts/filings.py --codes "$CODES" --limit 80 --minutes 8
+          run_extra segments.py scripts/segments.py --codes "$CODES" --limit 40 --minutes 12
           { echo '### 股东 / 财报文件 / 业务板块'; echo '```'; grep -v '^   ' extra_log.txt | tail -n 20; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $rc
+      - name: Summarise intel steps
+        if: always()
+        env:
+          INTEL_OUTCOME: ${{ steps.intel.outcome }}
+          EXTRA_OUTCOME: ${{ steps.extra.outcome }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          failed=""
+          if [ -f extra_status.txt ]; then
+            failed=$(awk '$2=="failed"{print $1}' extra_status.txt | paste -sd, -)
+          fi
+          {
+            echo '### 公司情报步骤结果'
+            echo "- 公司情报 (company_intel.py): ${INTEL_OUTCOME:-skipped}"
+            echo "- 股东 / 财报 / 板块: ${EXTRA_OUTCOME:-skipped}"
+            if [ -f extra_status.txt ]; then
+              echo '```'
+              cat extra_status.txt
+              echo '```'
+            fi
+            if [ -n "$failed" ]; then
+              echo
+              echo "未完成的子步骤: $failed （不影响已成功的步骤发布）"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$failed" ]; then
+            echo "::warning::company intel extra steps failed: $failed"
+          fi
+          if [ "${INTEL_OUTCOME}" = "failure" ]; then
+            echo "::error::company_intel.py failed"
+            if [ -n "$NTFY_TOPIC" ]; then
+              python3 - <<'PY'
+          import json, os, urllib.request
+          topic = os.environ["NTFY_TOPIC"]
+          run_url = (
+              os.environ.get("GITHUB_SERVER_URL", "https://github.com")
+              + "/" + os.environ.get("GITHUB_REPOSITORY", "")
+              + "/actions/runs/" + os.environ.get("GITHUB_RUN_ID", "")
+          )
+          payload = {
+              "topic": topic,
+              "title": "company intel failed",
+              "message": "company_intel.py failed. Check the Actions log.\n" + run_url,
+              "click": run_url,
+              "tags": ["warning"],
+              "priority": 4,
+          }
+          req = urllib.request.Request(
+              "https://ntfy.sh/",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=10) as resp:
+                  print("ntfy HTTP", resp.status)
+          except Exception as e:
+              print("failure notify failed:", e)
+          PY
+            else
+              echo "NTFY_TOPIC is not set, skip failure notification."
+            fi
+          fi
       # 保存到 site-data 分支 (只换 docs/intel、holders、filings、segments)；跑完后「Deploy site」自动部署
       - name: Publish
+        if: ${{ steps.intel.outcome == 'success' }}
         run: python3 scripts/site_state.py save --role intel -m "Update company intel, shareholders, filings, segments"

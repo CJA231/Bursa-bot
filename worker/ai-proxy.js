@@ -41,6 +41,84 @@ function cors(env, req) {
 }
 const json = (c, obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { ...c.h, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 
+// 通行码用 SHA-256 后再比，避免 !== 的短路比较泄漏长度 / 前缀。长度不同也走完整比较。
+async function secretsEqual(given, expected) {
+  const enc = new TextEncoder();
+  const a = await crypto.subtle.digest('SHA-256', enc.encode(String(given || '')));
+  const b = await crypto.subtle.digest('SHA-256', enc.encode(String(expected || '')));
+  const xa = new Uint8Array(a), xb = new Uint8Array(b);
+  let diff = 0;
+  for (let i = 0; i < xa.length; i++) diff |= xa[i] ^ xb[i];
+  return diff === 0 && !!expected;
+}
+
+const AUTH_FAIL_LIMIT = 8, AUTH_FAIL_WINDOW_MS = 15 * 60 * 1000;
+const AI_IP_LIMIT = 40, AI_IP_WINDOW_MS = 10 * 60 * 1000;
+const AI_USER_HOUR = 30, EDIT_IP_LIMIT = 12, EDIT_IP_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MEM = new Map();  // isolate 内计数；有 SYNC KV 时再写一份，跨 isolate 也能限流
+
+function clientIp(req) {
+  return req.headers.get('CF-Connecting-IP') || (req.headers.get('X-Forwarded-For') || '').split(',')[0].trim() || 'unknown';
+}
+
+async function rateCount(env, key, windowMs, bump) {
+  const now = Date.now();
+  const slot = Math.floor(now / windowMs);
+  const memKey = key + ':' + slot;
+  let n = RATE_MEM.get(memKey) || 0;
+  if (bump) {
+    n += 1;
+    RATE_MEM.set(memKey, n);
+    if (RATE_MEM.size > 4000) {
+      for (const k of RATE_MEM.keys()) { if (!k.endsWith(':' + slot) && !k.endsWith(':' + (slot - 1))) RATE_MEM.delete(k); }
+    }
+  }
+  if (env.SYNC) {
+    try {
+      const kvKey = 'rl:' + memKey;
+      const prev = parseInt(await env.SYNC.get(kvKey) || '0', 10) || 0;
+      n = bump ? prev + 1 : prev;
+      if (bump) await env.SYNC.put(kvKey, String(n), { expirationTtl: Math.max(60, Math.ceil(windowMs / 1000) + 30) });
+    } catch (e) { /* KV 失败时退回内存计数，不挡正常请求 */ }
+  }
+  return { n, retry: Math.ceil(((slot + 1) * windowMs - now) / 1000) };
+}
+
+async function rateHit(env, key, windowMs, limit) {
+  const hit = await rateCount(env, key, windowMs, true);
+  return { ok: hit.n <= limit, n: hit.n, retry: hit.retry };
+}
+
+async function rateBlocked(env, key, windowMs, limit) {
+  const hit = await rateCount(env, key, windowMs, false);
+  return { blocked: hit.n >= limit, retry: hit.retry };
+}
+
+function tooMany(c, retry) {
+  return new Response('too many requests', { status: 429, headers: { ...c.h, 'Retry-After': String(Math.max(1, retry || 60)), 'Cache-Control': 'no-store' } });
+}
+
+async function throttleAuthFail(env, c, req) {
+  const hit = await rateBlocked(env, 'authfail:' + clientIp(req), AUTH_FAIL_WINDOW_MS, AUTH_FAIL_LIMIT);
+  return hit.blocked ? tooMany(c, hit.retry) : null;
+}
+
+async function throttleAi(env, c, req) {
+  const ipHit = await rateHit(env, 'aiip:' + clientIp(req), AI_IP_WINDOW_MS, AI_IP_LIMIT);
+  if (!ipHit.ok) return tooMany(c, ipHit.retry);
+  const auth = req.headers.get('Authorization') || '';
+  if (auth.startsWith('Bearer ') && env.SESSION_SECRET) {
+    try {
+      const u = await sessionCheck(env, req);
+      const plan = await planOf(env, u.email);
+      const limit = plan.plan === 'plus' ? AI_USER_HOUR * 3 : AI_USER_HOUR;
+      const userHit = await rateHit(env, 'aiuser:' + u.sub, 3600e3, limit);
+      if (!userHit.ok) return tooMany(c, userHit.retry);
+    } catch (e) { /* 没登录或凭证无效：只按 IP 限流 */ }
+  }
+  return null;
+}
+
 export default {
   async fetch(req, env) {
     const c = cors(env, req);
@@ -56,17 +134,31 @@ export default {
       try { b = await req.json(); } catch (e) { b = {}; }
       try { return json(c, await account(env, req, path, b || {})); } catch (e) { return json(c, { error: String(e && e.message || e), ...(e && e.extra || {}) }, e && e.status || 500); }
     }
-    if (!env.PASS || req.headers.get('X-Pass') !== env.PASS) return new Response('wrong pass', { status: 401, headers: c.h });
+    const blocked = await throttleAuthFail(env, c, req);
+    if (blocked) return blocked;
+    if (!env.PASS || !(await secretsEqual(req.headers.get('X-Pass') || '', env.PASS))) {
+      await rateHit(env, 'authfail:' + clientIp(req), AUTH_FAIL_WINDOW_MS, AUTH_FAIL_LIMIT);
+      return new Response('wrong pass', { status: 401, headers: c.h });
+    }
     let body;
     try { body = await req.json(); } catch (e) { return new Response('bad json', { status: 400, headers: c.h }); }
     if (path === '/edit/ai' || path === '/edit/save') {
-      if (!env.EDIT_PASS || req.headers.get('X-Edit-Pass') !== env.EDIT_PASS) return json(c, { error: 'wrong edit pass' }, 401);
+      const editBlocked = await rateBlocked(env, 'editfail:' + clientIp(req), AUTH_FAIL_WINDOW_MS, AUTH_FAIL_LIMIT);
+      if (editBlocked.blocked) return tooMany(c, editBlocked.retry);
+      if (!env.EDIT_PASS || !(await secretsEqual(req.headers.get('X-Edit-Pass') || '', env.EDIT_PASS))) {
+        await rateHit(env, 'editfail:' + clientIp(req), AUTH_FAIL_WINDOW_MS, AUTH_FAIL_LIMIT);
+        return json(c, { error: 'wrong edit pass' }, 401);
+      }
+      const editHit = await rateHit(env, 'editip:' + clientIp(req), EDIT_IP_WINDOW_MS, EDIT_IP_LIMIT);
+      if (!editHit.ok) return tooMany(c, editHit.retry);
       try {
         return path === '/edit/ai' ? json(c, await editAi(env, body)) : json(c, await editSave(env, body));
       } catch (e) {
         return json(c, { error: String(e && e.message || e) }, e && e.status || 500);
       }
     }
+    const limited = await throttleAi(env, c, req);
+    if (limited) return limited;
     if (path === '/theme') {
       try { return json(c, await theme(env, body)); } catch (e) { return json(c, { error: String(e && e.message || e) }, e && e.status || 500); }
     }

@@ -382,6 +382,7 @@ KLSE Screener 公告 + 新闻 + 季报 → DeepSeek 整理 → docs/intel/ (公�
 | `esg.yml` | 下载可持续发展报告 PDF、抽取 ESG 指标到 `docs/esg/` | `data/esg/sources.json` 提交到 main 时；或手动 (参数 `codes` / `force`) |
 | `update-watchlist.yml` | 更新全市场股票清单 | 手动 (平时 daily.yml 每天第一次运行会自动更新) |
 | `debug_stock.yml` | 调试某支股票过去几天的条件；另有 `IPO` (更新并印出新股资料)、`LATENCY` (记录各公告来源的延迟)、`ESG` (试抽 ESG、不提交)、`HOLDERS` / `FILINGS` / `SEGMENTS` (试跑、不提交)、`PROBE*` (测试资料来源) | 手动 |
+| `ci.yml` | 跑测试 (公式引擎 Python / JS 对照、策略信号、回测记账、推送) | Pull request，以及推送到 `main` |
 
 会写资料的流程各自一个 concurrency 组：`daily.yml` (马股 / 美股报告轮流跑)、`company_intel.yml`、`esg.yml`。公司资讯不跟报告排同一组，因为 GitHub 一组只能 1 个在跑、1 个在等，再来一个就会把等着的取消；公司资讯跑久了，报告会被挤掉。
 
@@ -419,8 +420,11 @@ KLSE Screener 公告 + 新闻 + 季报 → DeepSeek 整理 → docs/intel/ (公�
 ```
 Bursa-bot/
 ├── main.py                      # 主程序：抓数据 → 算指标 → 筛选 → 生成报告 → 推送
-├── exports.py                   # 导出 CSV / Excel / PDF 下载文件
 ├── engine.py                    # 选股条件的公式引擎 (网页 report.js 同一套的 Python 版)
+├── notify.py                    # ntfy 推送 (检查 HTTP 状态，失败会写日志)
+├── report_assets.py             # 报告页 CSS / 模板条 / 终端跳转脚本
+├── tests/                       # 公式引擎对照、策略信号、回测记账、推送
+├── exports.py                   # 导出 CSV / Excel / PDF 下载文件
 ├── strategy.json                # 后台信号的条件 + 回测离场规则 (可以自己改)
 ├── company.py                   # 读 data/company.json (公司名称、注册号…) 填进页面和版权声明
 ├── terminal_site.py             # 生成终端版 docs/terminal/ (data.json、bars.json + 页面)
