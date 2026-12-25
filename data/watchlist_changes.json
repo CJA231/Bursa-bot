@@ -1,0 +1,1374 @@
+{
+  "updated": "2026-12-22",
+  "count": 1093,
+  "events": [
+    {
+      "date": "2026-12-22",
+      "type": "new",
+      "symbol": "0153.KL",
+      "name": "OVERSEA"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "new",
+      "symbol": "03023.KL",
+      "name": "SMILE"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "new",
+      "symbol": "03067.KL",
+      "name": "AAI"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "new",
+      "symbol": "0488.KL",
+      "name": "0488.KL"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "new",
+      "symbol": "5022.KL",
+      "name": "PAOS"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "new",
+      "symbol": "5129.KL",
+      "name": "MELATI"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "new",
+      "symbol": "7149.KL",
+      "name": "ENGKAH"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "removed",
+      "symbol": "7031.KL",
+      "name": "AMTEL"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "removed",
+      "symbol": "7145PA.KL",
+      "name": "TXCD-PA"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "removed",
+      "symbol": "7226.KL",
+      "name": "WATTA"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "removed",
+      "symbol": "03019.KL",
+      "name": "MPSOL"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "removed",
+      "symbol": "2305.KL",
+      "name": "AYER"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "removed",
+      "symbol": "5167.KL",
+      "name": "TURBO"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "removed",
+      "symbol": "7149.KL",
+      "name": "ENGKAH"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "removed",
+      "symbol": "7498.KL",
+      "name": "RALCO"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "removed",
+      "symbol": "7617.KL",
+      "name": "HALLSON"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "removed",
+      "symbol": "0043.KL",
+      "name": "MTRONIC"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "removed",
+      "symbol": "0190.KL",
+      "name": "ESAFE"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "removed",
+      "symbol": "0232.KL",
+      "name": "VOLCANO"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "removed",
+      "symbol": "03072.KL",
+      "name": "MILOLO"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "removed",
+      "symbol": "5022.KL",
+      "name": "PAOS"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "removed",
+      "symbol": "7085.KL",
+      "name": "LTKM"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "removed",
+      "symbol": "7528.KL",
+      "name": "DKLS"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "new",
+      "symbol": "5198.KL",
+      "name": "AFUJIYA"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "new",
+      "symbol": "7132.KL",
+      "name": "SMISCOR"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "removed",
+      "symbol": "03001.KL",
+      "name": "CLOUD"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "new",
+      "symbol": "0356.KL",
+      "name": "PEOPLE"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "new",
+      "symbol": "5016.KL",
+      "name": "WARISAN"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "new",
+      "symbol": "5188.KL",
+      "name": "CNOUHUA"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "new",
+      "symbol": "7544.KL",
+      "name": "QUALITY"
+    },
+    {
+      "date": "2026-12-17",
+      "type": "new",
+      "symbol": "0006.KL",
+      "name": "PINEAPP"
+    },
+    {
+      "date": "2026-12-17",
+      "type": "new",
+      "symbol": "03071.KL",
+      "name": "NOESIS"
+    },
+    {
+      "date": "2026-12-17",
+      "type": "new",
+      "symbol": "5035.KL",
+      "name": "KNUSFOR"
+    },
+    {
+      "date": "2026-12-17",
+      "type": "new",
+      "symbol": "7202.KL",
+      "name": "HEXRTL"
+    },
+    {
+      "date": "2026-12-17",
+      "type": "new",
+      "symbol": "7227.KL",
+      "name": "UMSNGB"
+    },
+    {
+      "date": "2026-12-17",
+      "type": "new",
+      "symbol": "9628.KL",
+      "name": "LEBTECH"
+    },
+    {
+      "date": "2026-12-17",
+      "type": "removed",
+      "symbol": "7203.KL",
+      "name": "WANGZNG"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "new",
+      "symbol": "0158.KL",
+      "name": "SCC"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "new",
+      "symbol": "0279.KL",
+      "name": "SYNERGY"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "new",
+      "symbol": "6149.KL",
+      "name": "METROD"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "new",
+      "symbol": "8478.KL",
+      "name": "HWATAI"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "removed",
+      "symbol": "0150PA.KL",
+      "name": "FINTEC-PA"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "removed",
+      "symbol": "03023.KL",
+      "name": "SMILE"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "removed",
+      "symbol": "5129.KL",
+      "name": "MELATI"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "removed",
+      "symbol": "7544.KL",
+      "name": "QUALITY"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "new",
+      "symbol": "5360.KL",
+      "name": "5360.KL"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "new",
+      "symbol": "5371.KL",
+      "name": "KIMHIN"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "new",
+      "symbol": "7245PA.KL",
+      "name": "CITAGLB-PA"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "new",
+      "symbol": "7692.KL",
+      "name": "MYTECH"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "symbol": "0006.KL",
+      "name": "PINEAPP"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "symbol": "5188.KL",
+      "name": "CNOUHUA"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "symbol": "5789PA.KL",
+      "name": "LBS-PA"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "symbol": "7202.KL",
+      "name": "HEXRTL"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "removed",
+      "symbol": "0153.KL",
+      "name": "OVERSEA"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "removed",
+      "symbol": "0279.KL",
+      "name": "SYNERGY"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "removed",
+      "symbol": "0356.KL",
+      "name": "PEOPLE"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "removed",
+      "symbol": "5371.KL",
+      "name": "KIMHIN"
+    },
+    {
+      "date": "2026-12-13",
+      "type": "removed",
+      "symbol": "0147.KL",
+      "name": "INNITY"
+    },
+    {
+      "date": "2026-12-13",
+      "type": "removed",
+      "symbol": "5192.KL",
+      "name": "ECEXCEL"
+    },
+    {
+      "date": "2026-12-13",
+      "type": "removed",
+      "symbol": "6149.KL",
+      "name": "METROD"
+    },
+    {
+      "date": "2026-12-13",
+      "type": "removed",
+      "symbol": "8478.KL",
+      "name": "HWATAI"
+    },
+    {
+      "date": "2026-12-12",
+      "type": "new",
+      "symbol": "8079.KL",
+      "name": "LEESK"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "new",
+      "symbol": "0355.KL",
+      "name": "FIBRO"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "new",
+      "symbol": "5165.KL",
+      "name": "DFCITY"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "new",
+      "symbol": "5592.KL",
+      "name": "GCE"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "new",
+      "symbol": "0487.KL",
+      "name": "0487.KL"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "new",
+      "symbol": "2682.KL",
+      "name": "PARKWD"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "removed",
+      "symbol": "7132.KL",
+      "name": "SMISCOR"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "removed",
+      "symbol": "7692.KL",
+      "name": "MYTECH"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "removed",
+      "symbol": "8117PA.KL",
+      "name": "PGF-PA"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "new",
+      "symbol": "5134.KL",
+      "name": "SAB"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "new",
+      "symbol": "7498.KL",
+      "name": "RALCO"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "new",
+      "symbol": "8664PC.KL",
+      "name": "SPSETIA-PC"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "new",
+      "symbol": "03001.KL",
+      "name": "CLOUD"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "new",
+      "symbol": "03072.KL",
+      "name": "MILOLO"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "new",
+      "symbol": "0841EA.KL",
+      "name": "0841EA.KL"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "new",
+      "symbol": "0842EA.KL",
+      "name": "0842EA.KL"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "new",
+      "symbol": "0843EA.KL",
+      "name": "0843EA.KL"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "new",
+      "symbol": "0845EA.KL",
+      "name": "0845EA.KL"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "new",
+      "symbol": "7226.KL",
+      "name": "WATTA"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "new",
+      "symbol": "7528.KL",
+      "name": "DKLS"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "removed",
+      "symbol": "03057.KL",
+      "name": "SANCY"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "removed",
+      "symbol": "03071.KL",
+      "name": "NOESIS"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "removed",
+      "symbol": "7108PA.KL",
+      "name": "PERDANA-PA"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "removed",
+      "symbol": "8494.KL",
+      "name": "LBICAP"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "removed",
+      "symbol": "9628.KL",
+      "name": "LEBTECH"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "removed",
+      "symbol": "5134.KL",
+      "name": "SAB"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "removed",
+      "symbol": "5165.KL",
+      "name": "DFCITY"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "removed",
+      "symbol": "6297.KL",
+      "name": "BOXPAK"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "removed",
+      "symbol": "7007.KL",
+      "name": "ARK"
+    },
+    {
+      "date": "2026-12-06",
+      "type": "removed",
+      "symbol": "0158.KL",
+      "name": "SCC"
+    },
+    {
+      "date": "2026-12-06",
+      "type": "removed",
+      "symbol": "5198.KL",
+      "name": "AFUJIYA"
+    },
+    {
+      "date": "2026-12-06",
+      "type": "removed",
+      "symbol": "5592.KL",
+      "name": "GCE"
+    },
+    {
+      "date": "2026-12-06",
+      "type": "removed",
+      "symbol": "7226.KL",
+      "name": "WATTA"
+    },
+    {
+      "date": "2026-12-06",
+      "type": "removed",
+      "symbol": "7498.KL",
+      "name": "RALCO"
+    },
+    {
+      "date": "2026-12-06",
+      "type": "removed",
+      "symbol": "8664PC.KL",
+      "name": "SPSETIA-PC"
+    },
+    {
+      "date": "2026-12-05",
+      "type": "renamed",
+      "symbol": "7617.KL",
+      "name": "HALLSON",
+      "old": "MAGNA"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "new",
+      "symbol": "0150PA.KL",
+      "name": "FINTEC-PA"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "new",
+      "symbol": "5167.KL",
+      "name": "TURBO"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "new",
+      "symbol": "6904.KL",
+      "name": "SUBUR"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "new",
+      "symbol": "0840EA.KL",
+      "name": "0840EA.KL"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "new",
+      "symbol": "0840EB.KL",
+      "name": "0840EB.KL"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "removed",
+      "symbol": "0355.KL",
+      "name": "FIBRO"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "removed",
+      "symbol": "2682.KL",
+      "name": "PARKWD"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "removed",
+      "symbol": "5016.KL",
+      "name": "WARISAN"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "removed",
+      "symbol": "5035.KL",
+      "name": "KNUSFOR"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "removed",
+      "symbol": "7227.KL",
+      "name": "UMSNGB"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "removed",
+      "symbol": "8079.KL",
+      "name": "LEESK"
+    },
+    {
+      "date": "2026-12-02",
+      "type": "new",
+      "symbol": "0486.KL",
+      "name": "Emits Berhad"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "new",
+      "symbol": "7048.KL",
+      "name": "ATLAN"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "new",
+      "symbol": "7053.KL",
+      "name": "SEEHUP"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "new",
+      "symbol": "7055.KL",
+      "name": "PLB"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "new",
+      "symbol": "7722.KL",
+      "name": "ASIABRN"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "removed",
+      "symbol": "03072.KL",
+      "name": "MILOLO"
+    },
+    {
+      "date": "2026-11-30",
+      "type": "removed",
+      "symbol": "0165PA.KL",
+      "name": "XOX-PA"
+    },
+    {
+      "date": "2026-11-29",
+      "type": "removed",
+      "symbol": "0150PA.KL",
+      "name": "FINTEC-PA"
+    },
+    {
+      "date": "2026-11-29",
+      "type": "removed",
+      "symbol": "7053.KL",
+      "name": "SEEHUP"
+    },
+    {
+      "date": "2026-11-29",
+      "type": "renamed",
+      "symbol": "5359.KL",
+      "name": "IOIREIT",
+      "old": "IOIPG Malaysia Real Estate Investment Trust"
+    },
+    {
+      "date": "2026-11-28",
+      "type": "new",
+      "symbol": "03023.KL",
+      "name": "SMILE"
+    },
+    {
+      "date": "2026-11-27",
+      "type": "new",
+      "symbol": "0485.KL",
+      "name": "0485.KL"
+    },
+    {
+      "date": "2026-11-27",
+      "type": "new",
+      "symbol": "7203.KL",
+      "name": "WANGZNG"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "new",
+      "symbol": "03057.KL",
+      "name": "SANCY"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "new",
+      "symbol": "03071.KL",
+      "name": "NOESIS"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "new",
+      "symbol": "5359.KL",
+      "name": "IOIPG Malaysia Real Estate Investment Trust"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "new",
+      "symbol": "7108PA.KL",
+      "name": "PERDANA-PA"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "new",
+      "symbol": "8117PA.KL",
+      "name": "PGF-PA"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "new",
+      "symbol": "9687.KL",
+      "name": "IDEAL"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "removed",
+      "symbol": "5167.KL",
+      "name": "TURBO"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "removed",
+      "symbol": "7245PA.KL",
+      "name": "CITAGLB-PA"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "new",
+      "symbol": "0483.KL",
+      "name": "0483.KL"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "new",
+      "symbol": "5165.KL",
+      "name": "DFCITY"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "new",
+      "symbol": "6297.KL",
+      "name": "BOXPAK"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "removed",
+      "symbol": "03071.KL",
+      "name": "NOESIS"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "removed",
+      "symbol": "7003.KL",
+      "name": "Y&G"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "removed",
+      "symbol": "7048.KL",
+      "name": "ATLAN"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "removed",
+      "symbol": "7108PA.KL",
+      "name": "PERDANA-PA"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "new",
+      "symbol": "5198.KL",
+      "name": "AFUJIYA"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "removed",
+      "symbol": "6297.KL",
+      "name": "BOXPAK"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "removed",
+      "symbol": "7066PA.KL",
+      "name": "YONGTAI-PA"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "removed",
+      "symbol": "7722.KL",
+      "name": "ASIABRN"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "removed",
+      "symbol": "9687.KL",
+      "name": "IDEAL"
+    },
+    {
+      "date": "2026-11-21",
+      "type": "new",
+      "symbol": "0158.KL",
+      "name": "SCC"
+    },
+    {
+      "date": "2026-11-21",
+      "type": "new",
+      "symbol": "0174.KL",
+      "name": "EVD"
+    },
+    {
+      "date": "2026-11-21",
+      "type": "new",
+      "symbol": "0199.KL",
+      "name": "TRIMODE"
+    },
+    {
+      "date": "2026-11-21",
+      "type": "new",
+      "symbol": "0356.KL",
+      "name": "PEOPLE"
+    },
+    {
+      "date": "2026-11-21",
+      "type": "new",
+      "symbol": "5035.KL",
+      "name": "KNUSFOR"
+    },
+    {
+      "date": "2026-11-21",
+      "type": "new",
+      "symbol": "5081.KL",
+      "name": "EIG"
+    },
+    {
+      "date": "2026-11-21",
+      "type": "new",
+      "symbol": "9628.KL",
+      "name": "LEBTECH"
+    },
+    {
+      "date": "2026-11-20",
+      "type": "new",
+      "symbol": "03019.KL",
+      "name": "MPSOL"
+    },
+    {
+      "date": "2026-11-20",
+      "type": "new",
+      "symbol": "3441.KL",
+      "name": "JOHAN"
+    },
+    {
+      "date": "2026-11-20",
+      "type": "new",
+      "symbol": "5105.KL",
+      "name": "CANONE"
+    },
+    {
+      "date": "2026-11-20",
+      "type": "new",
+      "symbol": "5358.KL",
+      "name": "Big Caring Group Bhd"
+    },
+    {
+      "date": "2026-11-20",
+      "type": "new",
+      "symbol": "6068.KL",
+      "name": "PCCS"
+    },
+    {
+      "date": "2026-11-20",
+      "type": "new",
+      "symbol": "7025.KL",
+      "name": "WOODLAN"
+    },
+    {
+      "date": "2026-11-20",
+      "type": "new",
+      "symbol": "7099.KL",
+      "name": "MAYU"
+    },
+    {
+      "date": "2026-11-20",
+      "type": "new",
+      "symbol": "7132.KL",
+      "name": "SMISCOR"
+    },
+    {
+      "date": "2026-11-19",
+      "type": "new",
+      "symbol": "03072.KL",
+      "name": "MILOLO"
+    },
+    {
+      "date": "2026-11-19",
+      "type": "new",
+      "symbol": "6602.KL",
+      "name": "BCB"
+    },
+    {
+      "date": "2026-11-19",
+      "type": "removed",
+      "symbol": "0170.KL",
+      "name": "KANGER"
+    },
+    {
+      "date": "2026-11-19",
+      "type": "removed",
+      "symbol": "0174.KL",
+      "name": "EVD"
+    },
+    {
+      "date": "2026-11-19",
+      "type": "removed",
+      "symbol": "3441.KL",
+      "name": "JOHAN"
+    },
+    {
+      "date": "2026-11-19",
+      "type": "removed",
+      "symbol": "5187.KL",
+      "name": "HBGLOB"
+    },
+    {
+      "date": "2026-11-19",
+      "type": "removed",
+      "symbol": "5198.KL",
+      "name": "AFUJIYA"
+    },
+    {
+      "date": "2026-11-19",
+      "type": "removed",
+      "symbol": "7025.KL",
+      "name": "WOODLAN"
+    },
+    {
+      "date": "2026-11-18",
+      "type": "new",
+      "symbol": "0482.KL",
+      "name": "MyDCD Berhad"
+    },
+    {
+      "date": "2026-11-18",
+      "type": "new",
+      "symbol": "5022.KL",
+      "name": "PAOS"
+    },
+    {
+      "date": "2026-11-18",
+      "type": "new",
+      "symbol": "5267.KL",
+      "name": "XINHWA"
+    },
+    {
+      "date": "2026-11-18",
+      "type": "new",
+      "symbol": "7091.KL",
+      "name": "UNIMECH"
+    },
+    {
+      "date": "2026-11-18",
+      "type": "new",
+      "symbol": "8605.KL",
+      "name": "FIHB"
+    },
+    {
+      "date": "2026-11-18",
+      "type": "removed",
+      "symbol": "0158.KL",
+      "name": "SCC"
+    },
+    {
+      "date": "2026-11-18",
+      "type": "removed",
+      "symbol": "0199.KL",
+      "name": "TRIMODE"
+    },
+    {
+      "date": "2026-11-18",
+      "type": "removed",
+      "symbol": "5081.KL",
+      "name": "EIG"
+    },
+    {
+      "date": "2026-11-18",
+      "type": "removed",
+      "symbol": "5105.KL",
+      "name": "CANONE"
+    },
+    {
+      "date": "2026-11-18",
+      "type": "removed",
+      "symbol": "6068.KL",
+      "name": "PCCS"
+    },
+    {
+      "date": "2026-11-18",
+      "type": "removed",
+      "symbol": "6602.KL",
+      "name": "BCB"
+    },
+    {
+      "date": "2026-11-17",
+      "type": "new",
+      "symbol": "0160.KL",
+      "name": "HHHCORP"
+    },
+    {
+      "date": "2026-11-17",
+      "type": "new",
+      "symbol": "0232.KL",
+      "name": "VOLCANO"
+    },
+    {
+      "date": "2026-11-17",
+      "type": "new",
+      "symbol": "03039.KL",
+      "name": "RTSTECH"
+    },
+    {
+      "date": "2026-11-17",
+      "type": "new",
+      "symbol": "0481.KL",
+      "name": "KEB Berhad"
+    },
+    {
+      "date": "2026-11-17",
+      "type": "new",
+      "symbol": "7053.KL",
+      "name": "SEEHUP"
+    },
+    {
+      "date": "2026-11-17",
+      "type": "new",
+      "symbol": "7323.KL",
+      "name": "KEN"
+    },
+    {
+      "date": "2026-11-17",
+      "type": "new",
+      "symbol": "9962.KL",
+      "name": "GMUTUAL"
+    },
+    {
+      "date": "2026-11-17",
+      "type": "removed",
+      "symbol": "7528.KL",
+      "name": "DKLS"
+    },
+    {
+      "date": "2026-11-17",
+      "type": "removed",
+      "symbol": "8605.KL",
+      "name": "FIHB"
+    },
+    {
+      "date": "2026-11-16",
+      "type": "removed",
+      "symbol": "03050.KL",
+      "name": "SUNMOW"
+    },
+    {
+      "date": "2026-11-16",
+      "type": "removed",
+      "symbol": "0356.KL",
+      "name": "PEOPLE"
+    },
+    {
+      "date": "2026-11-16",
+      "type": "removed",
+      "symbol": "6904.KL",
+      "name": "SUBUR"
+    },
+    {
+      "date": "2026-11-16",
+      "type": "removed",
+      "symbol": "7217.KL",
+      "name": "EMETALL"
+    },
+    {
+      "date": "2026-11-15",
+      "type": "removed",
+      "symbol": "5267.KL",
+      "name": "XINHWA"
+    },
+    {
+      "date": "2026-11-14",
+      "type": "new",
+      "symbol": "03071.KL",
+      "name": "NOESIS"
+    },
+    {
+      "date": "2026-11-14",
+      "type": "new",
+      "symbol": "5167.KL",
+      "name": "TURBO"
+    },
+    {
+      "date": "2026-11-14",
+      "type": "new",
+      "symbol": "7245PA.KL",
+      "name": "CITAGLB-PA"
+    },
+    {
+      "date": "2026-11-14",
+      "type": "removed",
+      "symbol": "0232.KL",
+      "name": "VOLCANO"
+    },
+    {
+      "date": "2026-11-14",
+      "type": "removed",
+      "symbol": "7091.KL",
+      "name": "UNIMECH"
+    },
+    {
+      "date": "2026-11-14",
+      "type": "removed",
+      "symbol": "7099.KL",
+      "name": "MAYU"
+    },
+    {
+      "date": "2026-11-14",
+      "type": "removed",
+      "symbol": "7323.KL",
+      "name": "KEN"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "new",
+      "symbol": "7145PA.KL",
+      "name": "TXCD-PA"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "removed",
+      "symbol": "0075.KL",
+      "name": "LYC"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "removed",
+      "symbol": "0160.KL",
+      "name": "HHHCORP"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "removed",
+      "symbol": "03021.KL",
+      "name": "ETH"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "removed",
+      "symbol": "03061.KL",
+      "name": "TPTEC"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "removed",
+      "symbol": "03065.KL",
+      "name": "LPCGRP"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "removed",
+      "symbol": "5040.KL",
+      "name": "MERIDIAN"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "removed",
+      "symbol": "6114.KL",
+      "name": "MKH"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "removed",
+      "symbol": "7203.KL",
+      "name": "WANGZNG"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "removed",
+      "symbol": "7219PA.KL",
+      "name": "AIZO-PA"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "removed",
+      "symbol": "9962.KL",
+      "name": "GMUTUAL"
+    },
+    {
+      "date": "2026-11-11",
+      "type": "new",
+      "symbol": "0150PA.KL",
+      "name": "FINTEC-PA"
+    },
+    {
+      "date": "2026-11-11",
+      "type": "new",
+      "symbol": "0165PA.KL",
+      "name": "XOX-PA"
+    },
+    {
+      "date": "2026-11-11",
+      "type": "new",
+      "symbol": "2682.KL",
+      "name": "PARKWD"
+    },
+    {
+      "date": "2026-11-11",
+      "type": "new",
+      "symbol": "0006.KL",
+      "name": "PINEAPP"
+    },
+    {
+      "date": "2026-11-11",
+      "type": "new",
+      "symbol": "0480.KL",
+      "name": "0480.KL"
+    },
+    {
+      "date": "2026-11-11",
+      "type": "new",
+      "symbol": "5065.KL",
+      "name": "ORNA"
+    },
+    {
+      "date": "2026-11-07",
+      "type": "new",
+      "symbol": "5198.KL",
+      "name": "AFUJIYA"
+    },
+    {
+      "date": "2026-10-24",
+      "type": "renamed",
+      "symbol": "0823EA.KL",
+      "name": "EQ8C50",
+      "old": "PAM-C50"
+    },
+    {
+      "date": "2026-10-24",
+      "type": "renamed",
+      "symbol": "9008.KL",
+      "name": "TEGRA",
+      "old": "OMESTI"
+    },
+    {
+      "date": "2026-10-23",
+      "type": "new",
+      "symbol": "0479.KL",
+      "name": "0479.KL"
+    }
+  ],
+  "missing": {
+    "03039.KL": [
+      "2026-12-19",
+      4,
+      "RTSTECH"
+    ],
+    "0845EA.KL": [
+      "2026-12-19",
+      4,
+      "DCIHKMY"
+    ],
+    "2542.KL": [
+      "2026-12-19",
+      4,
+      "RVIEW"
+    ],
+    "4596.KL": [
+      "2026-12-19",
+      4,
+      "SAPRES"
+    ],
+    "7214.KL": [
+      "2026-12-19",
+      4,
+      "ARANK"
+    ],
+    "7246.KL": [
+      "2026-12-19",
+      4,
+      "SIGN"
+    ],
+    "9687.KL": [
+      "2026-12-19",
+      4,
+      "IDEAL"
+    ],
+    "9814.KL": [
+      "2026-12-19",
+      4,
+      "BERTAM"
+    ],
+    "0199.KL": [
+      "2026-12-20",
+      3,
+      "TRIMODE"
+    ],
+    "0825EA.KL": [
+      "2026-12-20",
+      3,
+      "EQ8SID"
+    ],
+    "0843EA.KL": [
+      "2026-12-20",
+      3,
+      "CSOPPNT"
+    ],
+    "9539.KL": [
+      "2026-12-20",
+      3,
+      "MUH"
+    ]
+  }
+}
